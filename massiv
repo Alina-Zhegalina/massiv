@@ -1,0 +1,13 @@
+A = [3, -2, 7, -5, 1, -3, 4]  # пример массива
+
+# Находим индексы max и min
+max_idx = A.index(max(A))
+min_idx = A.index(min(A))
+
+# Определяем границы отрезка (меньший и больший индекс)
+start, end = sorted([max_idx, min_idx])
+
+# Суммируем отрицательные элементы между границами с помощью спискового включения
+sum_negative = sum(x for x in A[start+1:end] if x < 0)
+
+print("Сумма отрицательных элементов между max и min:", sum_negative)
